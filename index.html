@@ -4,387 +4,715 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MOLECULE LAB | مختبر تسمية الجزيئات</title>
+<title>Molecule Lab | مختبر الجزيئات</title>
+
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
-:root{--bg:#07111f;--panel:#101f32;--cyan:#36d9ed;--blue:#438bff;--text:#eef7ff;--muted:#9bb0c6;--green:#42d69a}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#142b45,#07111f 65%);color:var(--text);font-family:Cairo,sans-serif;min-height:100vh}
-header{padding:24px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #29415a}
-.logo{font-size:22px;font-weight:900;letter-spacing:1px;color:var(--cyan)}
-.logo span{color:white}
-.score{background:#142b40;border:1px solid #31506c;border-radius:30px;padding:8px 17px}
-main{max-width:1150px;margin:auto;padding:35px 20px}
-.hero{text-align:center;padding:30px 10px 35px}
-.eyebrow{color:var(--cyan);letter-spacing:3px;font-size:13px;font-weight:bold}
-h1{font-size:clamp(30px,6vw,55px);margin:10px 0}
-h1 span{color:var(--cyan)}
-.hero p{color:var(--muted);max-width:650px;margin:auto;line-height:2}
-nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:25px 0 35px}
-nav button,.action{font-family:inherit;border:1px solid #294761;background:#102238;color:#dcecff;padding:11px 19px;border-radius:12px;cursor:pointer;font-weight:bold;transition:.2s}
-nav button:hover,nav button.active,.action{background:linear-gradient(110deg,#087eaa,#246bd0);border-color:transparent;color:white}
-.panel{background:linear-gradient(145deg,#13263b,#0d1a2b);border:1px solid #28435d;border-radius:22px;padding:25px;margin-bottom:20px;box-shadow:0 15px 45px #0003}
-h2{margin-top:0;font-size:23px}
-.muted{color:var(--muted);line-height:1.9}
-.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.viewer{height:300px;border-radius:18px;background:radial-gradient(circle at center,#1c4564,#091727 70%);display:flex;align-items:center;justify-content:center;overflow:hidden;perspective:700px;position:relative;touch-action:pan-y}
-.molecule{position:relative;width:190px;height:180px;transform-style:preserve-3d;transition:transform .1s}
-.atom{position:absolute;width:65px;height:65px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;color:white;border:3px solid #ffffff77;box-shadow:inset -10px -12px 18px #0007,0 0 25px #ffffff44}
-.atom.c{background:radial-gradient(circle at 30% 25%,#a5a5a5,#363c49 70%)}
-.atom.o{background:radial-gradient(circle at 30% 25%,#ff9a9a,#b51d35 70%)}
-.atom.n{background:radial-gradient(circle at 30% 25%,#9abaff,#164cc1 70%)}
-.atom.h{background:radial-gradient(circle at 30% 25%,#fff,#9eafc2 70%);color:#203044}
-.bond{position:absolute;height:9px;background:linear-gradient(#d7efff,#6c94b5);border-radius:8px;transform-origin:left center;box-shadow:0 0 10px #8ddfff77}
-.viewer-hint{position:absolute;bottom:12px;color:#9bb0c6;font-size:12px}
-.formula{font-size:40px;font-weight:900;color:var(--cyan);text-align:center;margin:12px}
-.result{background:#0a1726;border:1px solid #27445e;padding:15px;border-radius:14px;margin-top:15px;line-height:2}
-select{background:#0a192a;color:white;border:1px solid #34516b;border-radius:10px;padding:12px;font-family:inherit;width:100%;margin:8px 0 15px}
-.action{margin-top:10px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.card{background:#0b1b2d;border:1px solid #29435c;border-radius:15px;padding:18px;text-align:center}
-.card strong{display:block;color:var(--cyan);font-size:24px;margin:7px}
-.question{font-size:20px;font-weight:bold;margin:15px 0}
-.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.answers button{font-family:inherit;background:#142a40;border:1px solid #31506a;color:white;padding:14px;border-radius:12px;cursor:pointer}
-.answers button:hover{border-color:var(--cyan)}
-.feedback{margin-top:15px;font-weight:bold;min-height:30px}
-.progress{height:10px;background:#263b50;border-radius:20px;overflow:hidden;margin:15px 0}
-.progress div{height:100%;width:0;background:linear-gradient(90deg,#22c8d9,#438bff);transition:.3s}
-.hidden{display:none}
-footer{text-align:center;color:#70879e;padding:30px;font-size:13px}
-@media(max-width:700px){.lab-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}header{padding:18px}.panel{padding:18px}.answers{grid-template-columns:1fr 1fr}}
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+:root {
+  --bg:#080d19;
+  --panel:#111b2d;
+  --panel2:#17243a;
+  --blue:#42baff;
+  --cyan:#48e0df;
+  --text:#f3f7ff;
+  --muted:#9eafc8;
+  --green:#46df9b;
+  --red:#ff7777;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  font-family:'Cairo',sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 15% 10%,#12365a 0,transparent 35%),
+    radial-gradient(circle at 85% 85%,#14264c 0,transparent 35%),
+    var(--bg);
+}
+
+header {
+  text-align:center;
+  padding:35px 15px 20px;
+}
+
+.logo {
+  font-size:42px;
+  margin-bottom:5px;
+}
+
+header h1 {
+  margin:0;
+  font-size:clamp(27px,5vw,43px);
+  font-weight:800;
+  background:linear-gradient(90deg,var(--cyan),var(--blue),#b18cff);
+  color:transparent;
+  background-clip:text;
+}
+
+header p {
+  color:var(--muted);
+  margin:8px 0;
+}
+
+.container {
+  width:min(1100px,94%);
+  margin:auto;
+}
+
+.tabs {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin:20px 0;
+}
+
+.tab {
+  border:1px solid #2a4160;
+  background:var(--panel);
+  color:var(--text);
+  padding:10px 20px;
+  border-radius:12px;
+  font-family:inherit;
+  cursor:pointer;
+}
+
+.tab.active,.tab:hover {
+  background:#16466c;
+  border-color:var(--blue);
+}
+
+.page { display:none; }
+.page.active { display:block; }
+
+.panel {
+  background:linear-gradient(145deg,#142139,#0d1728);
+  border:1px solid #263b58;
+  border-radius:20px;
+  padding:22px;
+  margin-bottom:20px;
+  box-shadow:0 15px 45px #0005;
+}
+
+h2 { margin-top:0; }
+
+label {
+  display:block;
+  margin-bottom:8px;
+  color:var(--muted);
+}
+
+select,button {
+  font-family:inherit;
+}
+
+select {
+  width:100%;
+  padding:13px;
+  color:white;
+  background:#0a1424;
+  border:1px solid #385779;
+  border-radius:12px;
+  font-size:16px;
+  outline:none;
+}
+
+button.action {
+  background:linear-gradient(100deg,#168bd0,#27c5d0);
+  color:#04111d;
+  font-weight:800;
+  border:0;
+  border-radius:12px;
+  padding:12px 22px;
+  margin-top:12px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+button.action:hover {
+  transform:translateY(-2px);
+  filter:brightness(1.12);
+}
+
+button.secondary {
+  background:#263c59;
+  color:white;
+  border:1px solid #45617f;
+}
+
+.result {
+  margin-top:15px;
+  padding:15px;
+  border-radius:12px;
+  background:#0a1728;
+  border:1px solid #294563;
+  min-height:55px;
+  color:var(--cyan);
+  font-weight:700;
+}
+
+.visual {
+  min-height:330px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle,#153653 0%,#0b1729 60%,#08111e 100%);
+  border:1px solid #254866;
+  border-radius:18px;
+  margin-top:18px;
+}
+
+.visual-title {
+  position:absolute;
+  top:15px;
+  color:var(--muted);
+}
+
+.molecule {
+  position:relative;
+  width:260px;
+  height:230px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.atom {
+  position:absolute;
+  width:57px;
+  height:57px;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-weight:800;
+  color:#07111d;
+  border:3px solid #ffffff80;
+  box-shadow:0 0 22px currentColor, inset -7px -8px 12px #0005;
+  z-index:2;
+  animation:float 3s ease-in-out infinite;
+}
+
+.atom.C { background:#d5e1ef; color:#17263b; }
+.atom.O { background:#ff7777; color:#5b1010; }
+.atom.N { background:#6d9cff; color:#102e6c; }
+.atom.S { background:#ffe16a; color:#6b4b00; }
+.atom.P { background:#ffae63; color:#6a3100; }
+.atom.Cl { background:#71e69c; color:#13542c; }
+.atom.F { background:#b5f36f; color:#31530a; }
+.atom.H { background:#f6f8ff; color:#29364c; }
+.atom.Si { background:#dc9aff; color:#4d186e; }
+.atom.B { background:#ff9bcb; color:#6c1642; }
+.atom.Br { background:#cc9167; color:#572b12; }
+.atom.I { background:#a58aff; color:#301b69; }
+.atom.Xe { background:#78d7ed; color:#154859; }
+
+.bond {
+  position:absolute;
+  height:6px;
+  background:linear-gradient(90deg,#5bd8ff,#d8f7ff);
+  border-radius:10px;
+  transform-origin:left center;
+  box-shadow:0 0 10px #42baff;
+  z-index:1;
+}
+
+@keyframes float {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-7px); }
+}
+
+.formula {
+  font-size:30px;
+  font-weight:800;
+  color:white;
+  direction:ltr;
+  margin:8px;
+}
+
+.info {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:12px;
+  margin-top:15px;
+}
+
+.info-card {
+  background:#0b1728;
+  border:1px solid #29415f;
+  border-radius:13px;
+  padding:13px;
+}
+
+.info-card small {
+  color:var(--muted);
+}
+
+.info-card strong {
+  display:block;
+  margin-top:5px;
+  color:var(--cyan);
+}
+
+.progress {
+  height:12px;
+  background:#26364c;
+  border-radius:20px;
+  overflow:hidden;
+  margin:12px 0;
+}
+
+.progress div {
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--blue),var(--green));
+  transition:.3s;
+}
+
+.question {
+  font-size:19px;
+  font-weight:700;
+  margin:15px 0;
+}
+
+.answers {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:10px;
+}
+
+.answer {
+  padding:12px;
+  border-radius:12px;
+  border:1px solid #38516f;
+  background:#17263c;
+  color:white;
+  cursor:pointer;
+  text-align:center;
+}
+
+.answer:hover { border-color:var(--cyan); }
+.answer:disabled { cursor:default; opacity:.8; }
+
+.feedback {
+  margin-top:15px;
+  font-weight:700;
+}
+
+footer {
+  text-align:center;
+  padding:30px 10px;
+  color:#71839d;
+  font-size:13px;
+}
+
+@media(max-width:600px) {
+  .panel { padding:16px; }
+  .molecule { transform:scale(.9); }
+}
 </style>
 </head>
+
 <body>
+
 <header>
- <div class="logo">MOLECULE <span>LAB</span></div>
- <div class="score">⭐ النقاط: <b id="score">0</b></div>
+  <div class="logo">⚛️</div>
+  <h1>MOLECULE LAB</h1>
+  <p>مختبر تسمية الجزيئات التفاعلي</p>
 </header>
 
-<main>
-<section class="hero">
- <div class="eyebrow">THE INTERACTIVE CHEMISTRY EXPERIENCE</div>
- <h1>مرحبًا بك في <span>مختبر الجزيئات</span></h1>
- <p>اكتشف عالم تسمية الجزيئات، وتعرّف على البادئات العددية، وابنِ معرفتك من خلال التجارب والتحديات التفاعلية.</p>
-</section>
+<div class="container">
 
-<nav>
- <button class="active" onclick="showTab('discover',this)">🔬 اكتشف الاسم</button>
- <button onclick="showTab('prefix',this)">🔢 البادئات العددية</button>
- <button onclick="showTab('challenge',this)">🎯 التحديات</button>
- <button onclick="showTab('achievements',this)">🏆 إنجازاتي</button>
-</nav>
+  <nav class="tabs">
+    <button class="tab active" onclick="showPage('discover',this)">🔬 اكتشف الجزيء</button>
+    <button class="tab" onclick="showPage('prefixes',this)">🔢 البادئات العددية</button>
+    <button class="tab" onclick="showPage('challenge',this)">🏆 التحديات</button>
+    <button class="tab" onclick="showPage('achievements',this)">⭐ إنجازاتي</button>
+  </nav>
 
-<section id="discover" class="tab">
- <div class="panel">
-  <h2>🔬 محطة استكشاف الجزيئات</h2>
-  <p class="muted">اختر جزيئًا وشاهد نموذجه ثلاثي الأبعاد، ثم اكتشف اسمه الكيميائي.</p>
-  <div class="lab-grid">
-   <div>
-    <div class="viewer" id="viewer">
-     <div class="molecule" id="molecule">
-      <div class="atom c" style="left:63px;top:55px">C</div>
-      <div class="atom o" style="left:0;top:55px">O</div>
-      <div class="atom o" style="left:126px;top:55px">O</div>
-      <div class="bond" style="left:51px;top:83px;width:25px"></div>
-      <div class="bond" style="left:115px;top:83px;width:25px"></div>
-     </div>
-     <div class="viewer-hint">اسحب داخل المختبر لتدوير الجزيء ↔</div>
+  <!-- صفحة اكتشاف الجزيئات -->
+  <section id="discover" class="page active">
+
+    <div class="panel">
+      <h2>🔬 اكتشف اسم الجزيء</h2>
+      <p style="color:var(--muted)">اختر مركبًا من القائمة، ثم اكتشف اسمه العلمي وشاهد تمثيله البصري.</p>
+
+      <label for="moleculeSelect">اختر الصيغة الكيميائية:</label>
+
+      <select id="moleculeSelect" onchange="changeMolecule()"></select>
+
+      <div class="visual">
+        <div class="visual-title">التمثيل البصري للجزيء</div>
+        <div class="molecule" id="moleculeVisual"></div>
+        <div class="formula" id="formulaDisplay">CO₂</div>
+      </div>
+
+      <button class="action" onclick="revealName()">اكتشف اسم الجزيء</button>
+
+      <div class="result" id="nameResult">اختر مركبًا ثم اضغط على اكتشف الاسم.</div>
+
+      <div class="info">
+        <div class="info-card">
+          <small>الصيغة الكيميائية</small>
+          <strong id="infoFormula">CO₂</strong>
+        </div>
+        <div class="info-card">
+          <small>عدد الذرات</small>
+          <strong id="atomCount">3</strong>
+        </div>
+        <div class="info-card">
+          <small>عدد العناصر</small>
+          <strong id="elementCount">2</strong>
+        </div>
+      </div>
     </div>
-    <div class="formula" id="formula">CO₂</div>
-   </div>
-   <div>
-  
-<label for="moleculeSelect">اختر الصيغة الكيميائية:</label>
+  </section>
 
-<select id="moleculeSelect" onchange="changeMolecule()">
-  <option value="CO">CO</option>
-  <option value="CO2" selected>CO₂</option>
-  <option value="SO2">SO₂</option>
-  <option value="SO3">SO₃</option>
-  <option value="NO">NO</option>
-  <option value="NO2">NO₂</option>
-  <option value="N2O">N₂O</option>
-  <option value="N2O3">N₂O₃</option>
-  <option value="N2O4">N₂O₄</option>
-  <option value="N2O5">N₂O₅</option>
-  <option value="P2O3">P₂O₃</option>
-  <option value="P2O5">P₂O₅</option>
-  <option value="Cl2O">Cl₂O</option>
-  <option value="Cl2O7">Cl₂O₇</option>
-  <option value="OF2">OF₂</option>
-  <option value="SF4">SF₄</option>
-  <option value="SF6">SF₆</option>
-  <option value="CF4">CF₄</option>
-  <option value="CCl4">CCl₄</option>
-  <option value="SiCl4">SiCl₄</option>
-  <option value="PCl3">PCl₃</option>
-  <option value="PCl5">PCl₅</option>
-  <option value="NCl3">NCl₃</option>
-  <option value="BCl3">BCl₃</option>
-  <option value="BF3">BF₃</option>
-  <option value="PF3">PF₃</option>
-  <option value="PF5">PF₅</option>
-  <option value="SCl2">SCl₂</option>
-  <option value="S2Cl2">S₂Cl₂</option>
-  <option value="IF5">IF₅</option>
-  <option value="IF7">IF₇</option>
-  <option value="BrF3">BrF₃</option>
-  <option value="BrF5">BrF₅</option>
-  <option value="XeF2">XeF₂</option>
-  <option value="XeF4">XeF₄</option>
-  <option value="XeF6">XeF₆</option>
-</select>
+  <!-- صفحة البادئات -->
+  <section id="prefixes" class="page">
+    <div class="panel">
+      <h2>🔢 البادئات العددية</h2>
+      <p style="color:var(--muted)">تُستخدم البادئات لتوضيح عدد الذرات في المركبات الجزيئية.</p>
 
-    <button class="action" onclick="revealName()">اكتشف اسم الجزيء</button>
-    <div class="result" id="nameResult">اضغط على الزر لاكتشاف الاسم الكيميائي.</div>
-   </div>
-  </div>
- </div>
- <div class="panel">
-  <h2>💡 تذكّر القاعدة</h2>
-  <p class="muted">تُستخدم البادئات العددية لتحديد عدد ذرات كل عنصر في الجزيء. وفي تسمية المركبات الجزيئية الثنائية، يُحذف غالبًا «أحادي» من اسم العنصر الأول، بينما تُذكر البادئة للعنصر الثاني.</p>
- </div>
-</section>
+      <div class="info">
+        <div class="info-card"><small>1</small><strong>أحادي — Mono</strong></div>
+        <div class="info-card"><small>2</small><strong>ثنائي — Di</strong></div>
+        <div class="info-card"><small>3</small><strong>ثلاثي — Tri</strong></div>
+        <div class="info-card"><small>4</small><strong>رباعي — Tetra</strong></div>
+        <div class="info-card"><small>5</small><strong>خماسي — Penta</strong></div>
+        <div class="info-card"><small>6</small><strong>سداسي — Hexa</strong></div>
+        <div class="info-card"><small>7</small><strong>سباعي — Hepta</strong></div>
+        <div class="info-card"><small>8</small><strong>ثماني — Octa</strong></div>
+        <div class="info-card"><small>9</small><strong>تساعي — Nona</strong></div>
+        <div class="info-card"><small>10</small><strong>عشاري — Deca</strong></div>
+      </div>
+    </div>
+  </section>
 
-<section id="prefix" class="tab hidden">
- <div class="panel">
-  <h2>🔢 قاموس البادئات العددية</h2>
-  <p class="muted">تعرف على البادئات المستخدمة في تسمية الجزيئات حسب عدد الذرات.</p>
-  <div class="cards" id="prefixCards"></div>
- </div>
-</section>
+  <!-- صفحة التحديات -->
+  <section id="challenge" class="page">
+    <div class="panel">
+      <h2>🏆 تحدي تسمية الجزيئات</h2>
+      <p style="color:var(--muted)">اختبر معلوماتك في تسمية المركبات الجزيئية.</p>
 
-<section id="challenge" class="tab hidden">
- <div class="panel">
-  <h2>🎯 تحدي المختبر</h2>
-  <p class="muted">اختبر فهمك لتسمية الجزيئات واجمع النقاط مع كل إجابة صحيحة.</p>
-  <div class="progress"><div id="progressBar"></div></div>
-  <div class="muted" id="questionNumber">السؤال 1 من 5</div>
-  <div class="question" id="question">ما اسم الجزيء CO₂؟</div>
-  <div class="answers" id="answers"></div>
-  <div class="feedback" id="feedback"></div>
-  <button class="action" id="nextButton" onclick="nextQuestion()" style="display:none">السؤال التالي ←</button>
- </div>
-</section>
+      <div class="info-card">
+        <small>النقاط الحالية</small>
+        <strong id="score">0</strong>
+      </div>
 
-<section id="achievements" class="tab hidden">
- <div class="panel">
-  <h2>🏆 إنجازاتك في المختبر</h2>
-  <div class="cards">
-   <div class="card">⭐<strong id="totalScore">0</strong>إجمالي النقاط</div>
-   <div class="card">🧪<strong id="completed">0</strong>إجابات صحيحة</div>
-   <div class="card">🏅<strong id="level">مبتدئ</strong>مستواك الحالي</div>
-  </div>
-  <div class="result" id="certificate">أكمل التحديات لتقترب من شهادة إنجاز المختبر!</div>
- </div>
-</section>
-</main>
+      <div class="progress"><div id="progressBar"></div></div>
 
-<footer>MOLECULE LAB © 2026 | مختبر الكيمياء التفاعلي</footer>
+      <div id="quizArea">
+        <div class="question" id="questionText">اضغط ابدأ لبدء التحدي.</div>
+        <div class="answers" id="answers"></div>
+        <div class="feedback" id="feedback"></div>
+      </div>
+
+      <button class="action" id="startQuiz" onclick="startQuiz()">ابدأ التحدي</button>
+      <button class="action secondary" onclick="resetQuiz()">إعادة المحاولة</button>
+    </div>
+  </section>
+
+  <!-- صفحة الإنجازات -->
+  <section id="achievements" class="page">
+    <div class="panel">
+      <h2>⭐ إنجازاتي</h2>
+      <div class="info">
+        <div class="info-card">
+          <small>مجموع النقاط</small>
+          <strong id="totalScore">0</strong>
+        </div>
+        <div class="info-card">
+          <small>الإجابات الصحيحة</small>
+          <strong id="correctCount">0</strong>
+        </div>
+        <div class="info-card">
+          <small>المركبات المكتشفة</small>
+          <strong id="discoveredCount">0</strong>
+        </div>
+      </div>
+      <div class="result" id="achievementMessage">ابدأ رحلتك في مختبر الجزيئات!</div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  MOLECULE LAB — تجربة تعليمية تفاعلية في الكيمياء
+</footer>
 
 <script>
-let points=Number(localStorage.getItem('ml_points')||0);
-let correct=Number(localStorage.getItem('ml_correct')||0);
-let rotation=0;
-const 
 const molecules = {
-CO:{name:'أحادي أكسيد الكربون',desc:'ذرة كربون واحدة وذرة أكسجين واحدة.'},
-CO2:{name:'ثاني أكسيد الكربون',desc:'ذرة كربون واحدة وذرتان من الأكسجين.'},
-SO2:{name:'ثاني أكسيد الكبريت',desc:'ذرة كبريت واحدة وذرتان من الأكسجين.'},
-SO3:{name:'ثلاثي أكسيد الكبريت',desc:'ذرة كبريت واحدة وثلاث ذرات من الأكسجين.'},
-NO:{name:'أحادي أكسيد النيتروجين',desc:'ذرة نيتروجين واحدة وذرة أكسجين واحدة.'},
-NO2:{name:'ثاني أكسيد النيتروجين',desc:'ذرة نيتروجين واحدة وذرتان من الأكسجين.'},
-N2O:{name:'أحادي أكسيد ثنائي النيتروجين',desc:'ذرتان من النيتروجين وذرة أكسجين واحدة.'},
-N2O3:{name:'ثلاثي أكسيد ثنائي النيتروجين',desc:'ذرتان من النيتروجين وثلاث ذرات من الأكسجين.'},
-N2O4:{name:'رباعي أكسيد ثنائي النيتروجين',desc:'ذرتان من النيتروجين وأربع ذرات من الأكسجين.'},
-N2O5:{name:'خماسي أكسيد ثنائي النيتروجين',desc:'ذرتان من النيتروجين وخمس ذرات من الأكسجين.'},
-P2O3:{name:'ثلاثي أكسيد ثنائي الفوسفور',desc:'ذرتان من الفوسفور وثلاث ذرات من الأكسجين.'},
-P2O5:{name:'خماسي أكسيد ثنائي الفوسفور',desc:'ذرتان من الفوسفور وخمس ذرات من الأكسجين.'},
-Cl2O:{name:'أحادي أكسيد ثنائي الكلور',desc:'ذرتان من الكلور وذرة أكسجين واحدة.'},
-Cl2O7:{name:'سباعي أكسيد ثنائي الكلور',desc:'ذرتان من الكلور وسبع ذرات من الأكسجين.'},
-OF2:{name:'ثنائي فلوريد الأكسجين',desc:'ذرة أكسجين وذرتان من الفلور.'},
-SF4:{name:'رباعي فلوريد الكبريت',desc:'ذرة كبريت وأربع ذرات من الفلور.'},
-SF6:{name:'سداسي فلوريد الكبريت',desc:'ذرة كبريت وست ذرات من الفلور.'},
-CF4:{name:'رباعي فلوريد الكربون',desc:'ذرة كربون وأربع ذرات من الفلور.'},
-CCl4:{name:'رباعي كلوريد الكربون',desc:'ذرة كربون وأربع ذرات من الكلور.'},
-SiCl4:{name:'رباعي كلوريد السيليكون',desc:'ذرة سيليكون وأربع ذرات من الكلور.'},
-PCl3:{name:'ثلاثي كلوريد الفوسفور',desc:'ذرة فوسفور وثلاث ذرات من الكلور.'},
-PCl5:{name:'خماسي كلوريد الفوسفور',desc:'ذرة فوسفور وخمس ذرات من الكلور.'},
-NCl3:{name:'ثلاثي كلوريد النيتروجين',desc:'ذرة نيتروجين وثلاث ذرات من الكلور.'},
-BCl3:{name:'ثلاثي كلوريد البورون',desc:'ذرة بورون وثلاث ذرات من الكلور.'},
-BF3:{name:'ثلاثي فلوريد البورون',desc:'ذرة بورون وثلاث ذرات من الفلور.'},
-PF3:{name:'ثلاثي فلوريد الفوسفور',desc:'ذرة فوسفور وثلاث ذرات من الفلور.'},
-PF5:{name:'خماسي فلوريد الفوسفور',desc:'ذرة فوسفور وخمس ذرات من الفلور.'},
-SCl2:{name:'ثنائي كلوريد الكبريت',desc:'ذرة كبريت وذرتان من الكلور.'},
-S2Cl2:{name:'ثنائي كلوريد ثنائي الكبريت',desc:'ذرتان من الكبريت وذرتان من الكلور.'},
-IF5:{name:'خماسي فلوريد اليود',desc:'ذرة يود وخمس ذرات من الفلور.'},
-IF7:{name:'سباعي فلوريد اليود',desc:'ذرة يود وسبع ذرات من الفلور.'},
-BrF3:{name:'ثلاثي فلوريد البروم',desc:'ذرة بروم وثلاث ذرات من الفلور.'},
-BrF5:{name:'خماسي فلوريد البروم',desc:'ذرة بروم وخمس ذرات من الفلور.'},
-XeF2:{name:'ثنائي فلوريد الزينون',desc:'ذرة زينون وذرتان من الفلور.'},
-XeF4:{name:'رباعي فلوريد الزينون',desc:'ذرة زينون وأربع ذرات من الفلور.'},
-XeF6:{name:'سداسي فلوريد الزينون',desc:'ذرة زينون وست ذرات من الفلور.'}
+  CO:   {name:"أحادي أكسيد الكربون", atoms:{C:1,O:1}},
+  CO2:  {name:"ثاني أكسيد الكربون", atoms:{C:1,O:2}},
+  SO2:  {name:"ثاني أكسيد الكبريت", atoms:{S:1,O:2}},
+  SO3:  {name:"ثلاثي أكسيد الكبريت", atoms:{S:1,O:3}},
+  NO:   {name:"أحادي أكسيد النيتروجين", atoms:{N:1,O:1}},
+  NO2:  {name:"ثاني أكسيد النيتروجين", atoms:{N:1,O:2}},
+  N2O:  {name:"أحادي أكسيد ثنائي النيتروجين", atoms:{N:2,O:1}},
+  N2O3: {name:"ثلاثي أكسيد ثنائي النيتروجين", atoms:{N:2,O:3}},
+  N2O4: {name:"رباعي أكسيد ثنائي النيتروجين", atoms:{N:2,O:4}},
+  N2O5: {name:"خماسي أكسيد ثنائي النيتروجين", atoms:{N:2,O:5}},
+  P2O3: {name:"ثلاثي أكسيد ثنائي الفوسفور", atoms:{P:2,O:3}},
+  P2O5: {name:"خماسي أكسيد ثنائي الفوسفور", atoms:{P:2,O:5}},
+  Cl2O: {name:"أحادي أكسيد ثنائي الكلور", atoms:{Cl:2,O:1}},
+  Cl2O7:{name:"سباعي أكسيد ثنائي الكلور", atoms:{Cl:2,O:7}},
+  OF2:  {name:"ثنائي فلوريد الأكسجين", atoms:{O:1,F:2}},
+  SF4:  {name:"رباعي فلوريد الكبريت", atoms:{S:1,F:4}},
+  SF6:  {name:"سداسي فلوريد الكبريت", atoms:{S:1,F:6}},
+  CF4:  {name:"رباعي فلوريد الكربون", atoms:{C:1,F:4}},
+  CCl4: {name:"رباعي كلوريد الكربون", atoms:{C:1,Cl:4}},
+  SiCl4:{name:"رباعي كلوريد السيليكون", atoms:{Si:1,Cl:4}},
+  PCl3: {name:"ثلاثي كلوريد الفوسفور", atoms:{P:1,Cl:3}},
+  PCl5: {name:"خماسي كلوريد الفوسفور", atoms:{P:1,Cl:5}},
+  NCl3: {name:"ثلاثي كلوريد النيتروجين", atoms:{N:1,Cl:3}},
+  BCl3: {name:"ثلاثي كلوريد البورون", atoms:{B:1,Cl:3}},
+  BF3:  {name:"ثلاثي فلوريد البورون", atoms:{B:1,F:3}},
+  PF3:  {name:"ثلاثي فلوريد الفوسفور", atoms:{P:1,F:3}},
+  PF5:  {name:"خماسي فلوريد الفوسفور", atoms:{P:1,F:5}},
+  SCl2: {name:"ثنائي كلوريد الكبريت", atoms:{S:1,Cl:2}},
+  S2Cl2:{name:"ثنائي كلوريد ثنائي الكبريت", atoms:{S:2,Cl:2}},
+  IF5:  {name:"خماسي فلوريد اليود", atoms:{I:1,F:5}},
+  IF7:  {name:"سباعي فلوريد اليود", atoms:{I:1,F:7}},
+  BrF3: {name:"ثلاثي فلوريد البروم", atoms:{Br:1,F:3}},
+  BrF5: {name:"خماسي فلوريد البروم", atoms:{Br:1,F:5}},
+  XeF2: {name:"ثنائي فلوريد الزينون", atoms:{Xe:1,F:2}},
+  XeF4: {name:"رباعي فلوريد الزينون", atoms:{Xe:1,F:4}},
+  XeF6: {name:"سداسي فلوريد الزينون", atoms:{Xe:1,F:6}}
 };
 
-const prefixes=[
-['1','أحادي'],['2','ثنائي'],['3','ثلاثي'],['4','رباعي'],['5','خماسي'],
-['6','سداسي'],['7','سباعي'],['8','ثماني'],['9','تساعي'],['10','عشاري']
+const select = document.getElementById("moleculeSelect");
+let discovered = new Set();
+let totalScore = 0;
+let correctAnswers = 0;
+
+function prettyFormula(formula) {
+  return formula.replace(/(\d+)/g,"<sub>$1</sub>");
+}
+
+function initMolecules() {
+  select.innerHTML = "";
+  Object.keys(molecules).forEach(formula => {
+    const option = document.createElement("option");
+    option.value = formula;
+    option.textContent = formula;
+    select.appendChild(option);
+  });
+  select.value = "CO2";
+  changeMolecule();
+}
+
+function changeMolecule() {
+  const formula = select.value;
+  const molecule = molecules[formula];
+  if (!molecule) return;
+
+  document.getElementById("formulaDisplay").innerHTML = prettyFormula(formula);
+  document.getElementById("infoFormula").innerHTML = prettyFormula(formula);
+  document.getElementById("nameResult").textContent =
+    "اضغط على اكتشف اسم الجزيء لمعرفة اسمه.";
+
+  const atomEntries = Object.entries(molecule.atoms);
+  const totalAtoms = atomEntries.reduce((sum,item)=>sum+item[1],0);
+
+  document.getElementById("atomCount").textContent = totalAtoms;
+  document.getElementById("elementCount").textContent = atomEntries.length;
+
+  drawMolecule(atomEntries);
+}
+
+function drawMolecule(entries) {
+  const visual = document.getElementById("moleculeVisual");
+  visual.innerHTML = "";
+
+  const atoms = [];
+  entries.forEach(([element,count]) => {
+    for(let i=0;i<count;i++) atoms.push(element);
+  });
+
+  const centerX = 130;
+  const centerY = 115;
+  const radius = atoms.length <= 2 ? 55 : Math.min(90,35+atoms.length*5);
+
+  atoms.forEach((element,index) => {
+    const angle = (Math.PI*2*index/atoms.length)-Math.PI/2;
+    const x = centerX + Math.cos(angle)*radius;
+    const y = centerY + Math.sin(angle)*radius;
+
+    const atom = document.createElement("div");
+    atom.className = "atom " + element;
+    atom.textContent = element;
+    atom.style.left = (x-28)+"px";
+    atom.style.top = (y-28)+"px";
+    atom.style.animationDelay = (index*.12)+"s";
+    visual.appendChild(atom);
+
+    if(atoms.length > 1) {
+      const nextAngle = (Math.PI*2*(index+1)/atoms.length)-Math.PI/2;
+      const nextX = centerX + Math.cos(nextAngle)*radius;
+      const nextY = centerY + Math.sin(nextAngle)*radius;
+      const dx = nextX-x;
+      const dy = nextY-y;
+      const bond = document.createElement("div");
+      bond.className = "bond";
+      bond.style.left = x+"px";
+      bond.style.top = y+"px";
+      bond.style.width = Math.sqrt(dx*dx+dy*dy)+"px";
+      bond.style.transform = "rotate("+Math.atan2(dy,dx)+"rad)";
+      visual.insertBefore(bond,atom);
+    }
+  });
+}
+
+function revealName() {
+  const formula = select.value;
+  const molecule = molecules[formula];
+  if (!molecule) return;
+
+  document.getElementById("nameResult").textContent =
+    formula + " — " + molecule.name;
+
+  discovered.add(formula);
+  updateAchievements();
+}
+
+function showPage(page,button) {
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  document.getElementById(page).classList.add("active");
+  button.classList.add("active");
+  updateAchievements();
+}
+
+const quizQuestions = [
+  {formula:"CO2",correct:"ثاني أكسيد الكربون"},
+  {formula:"SO2",correct:"ثاني أكسيد الكبريت"},
+  {formula:"N2O5",correct:"خماسي أكسيد ثنائي النيتروجين"},
+  {formula:"SF6",correct:"سداسي فلوريد الكبريت"},
+  {formula:"CCl4",correct:"رباعي كلوريد الكربون"},
+  {formula:"PCl3",correct:"ثلاثي كلوريد الفوسفور"},
+  {formula:"BF3",correct:"ثلاثي فلوريد البورون"},
+  {formula:"XeF4",correct:"رباعي فلوريد الزينون"},
+  {formula:"Cl2O7",correct:"سباعي أكسيد ثنائي الكلور"},
+  {formula:"BrF5",correct:"خماسي فلوريد البروم"}
 ];
-function updateScore(){
- document.getElementById('score').textContent=points;
- document.getElementById('totalScore').textContent=points;
- document.getElementById('completed').textContent=correct;
- document.getElementById('level').textContent=points>=40?'خبير':points>=20?'متقدم':points>=10?'متمكن':'مبتدئ';
- localStorage.setItem('ml_points',points);
- localStorage.setItem('ml_correct',correct);
- document.getElementById('certificate').textContent=points>=40?'🎉 إنجاز رائع! لقد وصلت إلى مستوى خبير في مختبر تسمية الجزيئات.':'واصل التعلم والتحدي! كل إجابة صحيحة تقربك من شهادة الإنجاز.';
+
+let quizIndex = 0;
+let quizScore = 0;
+let quizActive = false;
+let quizSet = [];
+
+function startQuiz() {
+  quizIndex = 0;
+  quizScore = 0;
+  quizActive = true;
+  quizSet = [...quizQuestions].sort(()=>Math.random()-.5);
+  document.getElementById("startQuiz").textContent = "إعادة بدء التحدي";
+  document.getElementById("feedback").textContent = "";
+  showQuestion();
 }
-function showTab(id,btn){
- document.querySelectorAll('.tab').forEach(t=>t.classList.add('hidden'));
- document.getElementById(id).classList.remove('hidden');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- btn.classList.add('active');
- if(id==='achievements')updateScore();
-}
 
-function changeMolecule(){
- const f=document.getElementById('moleculeSelect').value;
- const m=molecules[f];
- const el=document.getElementById('molecule');
- const formula=document.getElementById('formula');
-
- // عرض الصيغة بالأرقام السفلية
- formula.innerHTML=f.replace(/(\d+)/g,'<sub>$1</sub>');
-
- // قراءة العناصر وأعداد الذرات تلقائيًا
- const parts=[...f.matchAll(/([A-Z][a-z]?)(\d*)/g)];
- const atoms=[];
- parts.forEach(p=>{
-  const count=Number(p[2]||1);
-  for(let i=0;i<count;i++) atoms.push(p[1]);
- });
-
- const colors={
-  C:'#555d68',O:'#d83e52',N:'#286de0',
-  H:'#dce9f5',S:'#e5b832',P:'#e58c35',
-  Cl:'#37ae75',F:'#8acb50',Si:'#a1a9b7',
-  B:'#e66d9c',I:'#9c68d8',Br:'#a65a38',
-  Xe:'#46b9bd'
- };
-
- el.innerHTML='';
- el.style.transform='rotateY('+rotation+'deg)';
-
- const cx=95,cy=90,r=65,size=48;
- const positions=[];
-
- atoms.forEach((symbol,i)=>{
-  let x,y;
-  if(i===0){x=cx-size/2;y=cy-size/2;}
-  else{
-   const angle=(2*Math.PI*(i-1)/Math.max(1,atoms.length-1))-Math.PI/2;
-   x=cx+r*Math.cos(angle)-size/2;
-   y=cy+r*Math.sin(angle)-size/2;
+function showQuestion() {
+  if(quizIndex >= quizSet.length) {
+    finishQuiz();
+    return;
   }
-  positions.push({x:x+size/2,y:y+size/2});
- });
 
- // رسم روابط توضيحية بين الذرات
- for(let i=1;i<positions.length;i++){
-  const a=positions[0],b=positions[i];
-  const dx=b.x-a.x,dy=b.y-a.y;
-  const bond=document.createElement('div');
-  bond.className='bond';
-  bond.style.left=a.x+'px';
-  bond.style.top=a.y+'px';
-  bond.style.width=Math.sqrt(dx*dx+dy*dy)+'px';
-  bond.style.transform='rotate('+Math.atan2(dy,dx)+'rad)';
-  el.appendChild(bond);
- }
+  const q = quizSet[quizIndex];
+  document.getElementById("questionText").innerHTML =
+    "ما اسم المركب التالي؟ <span class='formula'>"+prettyFormula(q.formula)+"</span>";
 
- // رسم الذرات
- atoms.forEach((symbol,i)=>{
-  const atom=document.createElement('div');
-  atom.className='atom';
-  atom.textContent=symbol;
-  atom.style.left=positions[i].x-size/2+'px';
-  atom.style.top=positions[i].y-size/2+'px';
-  const color=colors[symbol]||'#6485a5';
-  atom.style.background='radial-gradient(circle at 30% 25%, #ffffff, '+color+' 35%, #182b43 100%)';
-  atom.style.zIndex=i===0?'2':'1';
-  el.appendChild(atom);
- });
+  document.getElementById("progressBar").style.width =
+    (quizIndex/quizSet.length*100)+"%";
 
- document.getElementById('nameResult').textContent=
- 'اضغط على الزر لاكتشاف الاسم الكيميائي.';
+  const names = Object.values(molecules).map(m=>m.name);
+  const wrong = names.filter(n=>n!==q.correct)
+    .sort(()=>Math.random()-.5).slice(0,3);
+
+  const options = [...wrong,q.correct].sort(()=>Math.random()-.5);
+  const area = document.getElementById("answers");
+  area.innerHTML = "";
+
+  options.forEach(name=>{
+    const btn = document.createElement("button");
+    btn.className = "answer";
+    btn.textContent = name;
+    btn.onclick = ()=>checkAnswer(name,q.correct,btn);
+    area.appendChild(btn);
+  });
+
+  document.getElementById("feedback").textContent =
+    "السؤال "+(quizIndex+1)+" من "+quizSet.length;
 }
 
+function checkAnswer(answer,correct,button) {
+  if(!quizActive) return;
 
-function revealName(){
- let f=document.getElementById('moleculeSelect').value;
- let m=molecules[f];
- document.getElementById('nameResult').innerHTML='<strong style="color:#36d9ed;font-size:21px">'+m.name+'</strong><br>'+m.desc;
- points+=2;updateScore();
+  document.querySelectorAll(".answer").forEach(b=>b.disabled=true);
+
+  if(answer===correct) {
+    quizScore += 10;
+    totalScore += 10;
+    correctAnswers++;
+    document.getElementById("feedback").textContent = "إجابة صحيحة! +10 نقاط 🎉";
+    document.getElementById("feedback").style.color = "var(--green)";
+  } else {
+    document.getElementById("feedback").textContent = "إجابة غير صحيحة. الإجابة: "+correct;
+    document.getElementById("feedback").style.color = "var(--red)";
+  }
+
+  document.getElementById("score").textContent = quizScore;
+  updateAchievements();
+
+  quizIndex++;
+  setTimeout(showQuestion,1100);
 }
-document.getElementById('prefixCards').innerHTML=prefixes.map(p=>'<div class="card">عدد الذرات<strong>'+p[0]+'</strong>'+p[1]+'</div>').join('');
-const questions=[
- {q:'ما اسم الجزيء CO₂؟',a:['أول أكسيد الكربون','ثاني أكسيد الكربون','ثلاثي أكسيد الكربون','ثاني أكسيد النيتروجين'],c:1},
- {q:'ما البادئة التي تدل على خمس ذرات؟',a:['ثلاثي','رباعي','خماسي','سداسي'],c:2},
- {q:'ما اسم الجزيء N₂O₅؟',a:['ثاني أكسيد النيتروجين','خماسي أكسيد ثنائي النيتروجين','ثلاثي أكسيد النيتروجين','خماسي أكسيد النيتروجين'],c:1},
- {q:'ما البادئة التي تدل على ذرتين؟',a:['أحادي','ثنائي','ثلاثي','رباعي'],c:1},
- {q:'ما اسم الجزيء N₂O₃؟',a:['ثلاثي أكسيد ثنائي النيتروجين','ثاني أكسيد النيتروجين','ثلاثي أكسيد الكربون','خماسي أكسيد النيتروجين'],c:0}
-];
-let qi=0,answered=false;
-function renderQuestion(){
- answered=false;
- let q=questions[qi];
- document.getElementById('questionNumber').textContent='السؤال '+(qi+1)+' من '+questions.length;
- document.getElementById('question').textContent=q.q;
- document.getElementById('progressBar').style.width=(qi/questions.length*100)+'%';
- document.getElementById('feedback').textContent='';
- document.getElementById('nextButton').style.display='none';
- document.getElementById('answers').innerHTML=q.a.map((a,i)=>'<button onclick="answer('+i+')">'+a+'</button>').join('');
+
+function finishQuiz() {
+  quizActive = false;
+  document.getElementById("questionText").textContent =
+    "انتهى التحدي! أحسنت 👏";
+  document.getElementById("answers").innerHTML = "";
+  document.getElementById("feedback").textContent =
+    "نتيجتك: "+quizScore+" من "+(quizSet.length*10)+" نقطة";
+  document.getElementById("progressBar").style.width = "100%";
 }
-function answer(i){
- if(answered)return;
- answered=true;
- let q=questions[qi];
- if(i===q.c){
-  document.getElementById('feedback').textContent='✅ إجابة صحيحة! أحسنت.';
-  document.getElementById('feedback').style.color='#42d69a';
-  points+=10;correct++;
- }else{
-  document.getElementById('feedback').textContent='❌ ليست الإجابة الصحيحة. الإجابة: '+q.a[q.c];
-  document.getElementById('feedback').style.color='#ff8b8b';
- }
- updateScore();
- document.querySelectorAll('#answers button').forEach(b=>b.disabled=true);
- document.getElementById('nextButton').style.display='inline-block';
- document.getElementById('nextButton').textContent=qi===questions.length-1?'إنهاء التحدي':'السؤال التالي ←';
+
+function resetQuiz() {
+  quizActive = false;
+  quizIndex = 0;
+  quizScore = 0;
+  document.getElementById("score").textContent = "0";
+  document.getElementById("questionText").textContent =
+    "اضغط ابدأ لبدء التحدي.";
+  document.getElementById("answers").innerHTML = "";
+  document.getElementById("feedback").textContent = "";
+  document.getElementById("progressBar").style.width = "0%";
+  document.getElementById("startQuiz").textContent = "ابدأ التحدي";
 }
-function nextQuestion(){
- if(qi<questions.length-1){qi++;renderQuestion();}
- else{
-  document.getElementById('question').textContent='🎉 انتهى التحدي! أحسنت.';
-  document.getElementById('answers').innerHTML='';
-  document.getElementById('feedback').textContent='يمكنك إعادة التحدي من البداية.';
-  document.getElementById('nextButton').textContent='إعادة التحدي';
-  document.getElementById('nextButton').onclick=()=>{qi=0;document.getElementById('nextButton').onclick=nextQuestion;renderQuestion();};
-  document.getElementById('progressBar').style.width='100%';
- }
+
+function updateAchievements() {
+  document.getElementById("totalScore").textContent = totalScore;
+  document.getElementById("correctCount").textContent = correctAnswers;
+  document.getElementById("discoveredCount").textContent = discovered.size;
+
+  document.getElementById("achievementMessage").textContent =
+    discovered.size===0
+      ? "ابدأ باكتشاف المركبات لتجميع إنجازاتك!"
+      : "رائع! اكتشفت "+discovered.size+" مركبًا من أصل "+Object.keys(molecules).length+".";
 }
-const viewer=document.getElementById('viewer');
-let dragging=false,startX=0;
-viewer.addEventListener('pointerdown',e=>{dragging=true;startX=e.clientX;viewer.setPointerCapture(e.pointerId)});
-viewer.addEventListener('pointermove',e=>{
- if(!dragging)return;
- rotation+=(e.clientX-startX)*.8;startX=e.clientX;
- document.getElementById('molecule').style.transform='rotateY('+rotation+'deg) rotateX('+(rotation*.25)+'deg)';
-});
-viewer.addEventListener('pointerup',()=>dragging=false);
-viewer.addEventListener('pointercancel',()=>dragging=false);
-renderQuestion();updateScore();
+
+initMolecules();
+updateAchievements();
 </script>
+
 </body>
 </html>
