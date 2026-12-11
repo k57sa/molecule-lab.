@@ -96,10 +96,46 @@ footer{text-align:center;color:#70879e;padding:30px;font-size:13px}
    <div>
     <label>اختر الصيغة الكيميائية:</label>
     <select id="moleculeSelect" onchange="changeMolecule()">
-     <option value="CO2">CO₂</option>
-     <option value="N2O5">N₂O₅</option>
-     <option value="CO">CO</option>
-     <option value="N2O3">N₂O₃</option>
+    
+<select id="moleculeSelect" onchange="changeMolecule()">
+<option value="CO">CO</option>
+<option value="CO2">CO₂</option>
+<option value="SO2">SO₂</option>
+<option value="SO3">SO₃</option>
+<option value="NO">NO</option>
+<option value="NO2">NO₂</option>
+<option value="N2O">N₂O</option>
+<option value="N2O3">N₂O₃</option>
+<option value="N2O4">N₂O₄</option>
+<option value="N2O5">N₂O₅</option>
+<option value="P2O3">P₂O₃</option>
+<option value="P2O5">P₂O₅</option>
+<option value="Cl2O">Cl₂O</option>
+<option value="Cl2O7">Cl₂O₇</option>
+<option value="OF2">OF₂</option>
+<option value="SF4">SF₄</option>
+<option value="SF6">SF₆</option>
+<option value="CF4">CF₄</option>
+<option value="CCl4">CCl₄</option>
+<option value="SiCl4">SiCl₄</option>
+<option value="PCl3">PCl₃</option>
+<option value="PCl5">PCl₅</option>
+<option value="NCl3">NCl₃</option>
+<option value="BCl3">BCl₃</option>
+<option value="BF3">BF₃</option>
+<option value="PF3">PF₃</option>
+<option value="PF5">PF₅</option>
+<option value="SCl2">SCl₂</option>
+<option value="S2Cl2">S₂Cl₂</option>
+<option value="IF5">IF₅</option>
+<option value="IF7">IF₇</option>
+<option value="BrF3">BrF₃</option>
+<option value="BrF5">BrF₅</option>
+<option value="XeF2">XeF₂</option>
+<option value="XeF4">XeF₄</option>
+<option value="XeF6">XeF₆</option>
+</select>
+
     </select>
     <button class="action" onclick="revealName()">اكتشف اسم الجزيء</button>
     <div class="result" id="nameResult">اضغط على الزر لاكتشاف الاسم الكيميائي.</div>
@@ -152,12 +188,46 @@ footer{text-align:center;color:#70879e;padding:30px;font-size:13px}
 let points=Number(localStorage.getItem('ml_points')||0);
 let correct=Number(localStorage.getItem('ml_correct')||0);
 let rotation=0;
-const molecules={
- CO2:{name:'ثاني أكسيد الكربون',desc:'ذرة كربون واحدة وذرتان من الأكسجين.'},
- N2O5:{name:'خماسي أكسيد ثنائي النيتروجين',desc:'ذرتان من النيتروجين وخمس ذرات من الأكسجين.'},
- CO:{name:'أحادي أكسيد الكربون',desc:'ذرة كربون واحدة وذرة أكسجين واحدة.'},
- N2O3:{name:'ثلاثي أكسيد ثنائي النيتروجين',desc:'ذرتان من النيتروجين وثلاث ذرات من الأكسجين.'}
+const 
+const molecules = {
+CO:{name:'أحادي أكسيد الكربون',desc:'ذرة كربون واحدة وذرة أكسجين واحدة.'},
+CO2:{name:'ثاني أكسيد الكربون',desc:'ذرة كربون واحدة وذرتان من الأكسجين.'},
+SO2:{name:'ثاني أكسيد الكبريت',desc:'ذرة كبريت واحدة وذرتان من الأكسجين.'},
+SO3:{name:'ثلاثي أكسيد الكبريت',desc:'ذرة كبريت واحدة وثلاث ذرات من الأكسجين.'},
+NO:{name:'أحادي أكسيد النيتروجين',desc:'ذرة نيتروجين واحدة وذرة أكسجين واحدة.'},
+NO2:{name:'ثاني أكسيد النيتروجين',desc:'ذرة نيتروجين واحدة وذرتان من الأكسجين.'},
+N2O:{name:'أحادي أكسيد ثنائي النيتروجين',desc:'ذرتان من النيتروجين وذرة أكسجين واحدة.'},
+N2O3:{name:'ثلاثي أكسيد ثنائي النيتروجين',desc:'ذرتان من النيتروجين وثلاث ذرات من الأكسجين.'},
+N2O4:{name:'رباعي أكسيد ثنائي النيتروجين',desc:'ذرتان من النيتروجين وأربع ذرات من الأكسجين.'},
+N2O5:{name:'خماسي أكسيد ثنائي النيتروجين',desc:'ذرتان من النيتروجين وخمس ذرات من الأكسجين.'},
+P2O3:{name:'ثلاثي أكسيد ثنائي الفوسفور',desc:'ذرتان من الفوسفور وثلاث ذرات من الأكسجين.'},
+P2O5:{name:'خماسي أكسيد ثنائي الفوسفور',desc:'ذرتان من الفوسفور وخمس ذرات من الأكسجين.'},
+Cl2O:{name:'أحادي أكسيد ثنائي الكلور',desc:'ذرتان من الكلور وذرة أكسجين واحدة.'},
+Cl2O7:{name:'سباعي أكسيد ثنائي الكلور',desc:'ذرتان من الكلور وسبع ذرات من الأكسجين.'},
+OF2:{name:'ثنائي فلوريد الأكسجين',desc:'ذرة أكسجين وذرتان من الفلور.'},
+SF4:{name:'رباعي فلوريد الكبريت',desc:'ذرة كبريت وأربع ذرات من الفلور.'},
+SF6:{name:'سداسي فلوريد الكبريت',desc:'ذرة كبريت وست ذرات من الفلور.'},
+CF4:{name:'رباعي فلوريد الكربون',desc:'ذرة كربون وأربع ذرات من الفلور.'},
+CCl4:{name:'رباعي كلوريد الكربون',desc:'ذرة كربون وأربع ذرات من الكلور.'},
+SiCl4:{name:'رباعي كلوريد السيليكون',desc:'ذرة سيليكون وأربع ذرات من الكلور.'},
+PCl3:{name:'ثلاثي كلوريد الفوسفور',desc:'ذرة فوسفور وثلاث ذرات من الكلور.'},
+PCl5:{name:'خماسي كلوريد الفوسفور',desc:'ذرة فوسفور وخمس ذرات من الكلور.'},
+NCl3:{name:'ثلاثي كلوريد النيتروجين',desc:'ذرة نيتروجين وثلاث ذرات من الكلور.'},
+BCl3:{name:'ثلاثي كلوريد البورون',desc:'ذرة بورون وثلاث ذرات من الكلور.'},
+BF3:{name:'ثلاثي فلوريد البورون',desc:'ذرة بورون وثلاث ذرات من الفلور.'},
+PF3:{name:'ثلاثي فلوريد الفوسفور',desc:'ذرة فوسفور وثلاث ذرات من الفلور.'},
+PF5:{name:'خماسي فلوريد الفوسفور',desc:'ذرة فوسفور وخمس ذرات من الفلور.'},
+SCl2:{name:'ثنائي كلوريد الكبريت',desc:'ذرة كبريت وذرتان من الكلور.'},
+S2Cl2:{name:'ثنائي كلوريد ثنائي الكبريت',desc:'ذرتان من الكبريت وذرتان من الكلور.'},
+IF5:{name:'خماسي فلوريد اليود',desc:'ذرة يود وخمس ذرات من الفلور.'},
+IF7:{name:'سباعي فلوريد اليود',desc:'ذرة يود وسبع ذرات من الفلور.'},
+BrF3:{name:'ثلاثي فلوريد البروم',desc:'ذرة بروم وثلاث ذرات من الفلور.'},
+BrF5:{name:'خماسي فلوريد البروم',desc:'ذرة بروم وخمس ذرات من الفلور.'},
+XeF2:{name:'ثنائي فلوريد الزينون',desc:'ذرة زينون وذرتان من الفلور.'},
+XeF4:{name:'رباعي فلوريد الزينون',desc:'ذرة زينون وأربع ذرات من الفلور.'},
+XeF6:{name:'سداسي فلوريد الزينون',desc:'ذرة زينون وست ذرات من الفلور.'}
 };
+
 const prefixes=[
 ['1','أحادي'],['2','ثنائي'],['3','ثلاثي'],['4','رباعي'],['5','خماسي'],
 ['6','سداسي'],['7','سباعي'],['8','ثماني'],['9','تساعي'],['10','عشاري']
@@ -178,22 +248,80 @@ function showTab(id,btn){
  btn.classList.add('active');
  if(id==='achievements')updateScore();
 }
+
 function changeMolecule(){
- let f=document.getElementById('moleculeSelect').value;
- document.getElementById('formula').textContent=f.replace('2','₂').replace('3','₃').replace('5','₅');
- document.getElementById('nameResult').textContent='اضغط على الزر لاكتشاف الاسم الكيميائي.';
- let el=document.getElementById('molecule');
- let atoms={CO2:[['C','c',63,55],['O','o',0,55],['O','o',126,55]],
- N2O5:[['N','n',63,55],['O','o',0,0],['O','o',126,0],['O','o',0,110],['O','o',126,110]],
- CO:[['C','c',30,55],['O','o',100,55]],
- N2O3:[['N','n',63,55],['O','o',0,0],['O','o',126,0],['O','o',63,120]]};
- el.innerHTML='';
- atoms[f].forEach(a=>{
-  let atom=document.createElement('div');
-  atom.className='atom '+a[1];atom.textContent=a[0];
-  atom.style.left=a[2]+'px';atom.style.top=a[3]+'px';el.appendChild(atom);
+ const f=document.getElementById('moleculeSelect').value;
+ const m=molecules[f];
+ const el=document.getElementById('molecule');
+ const formula=document.getElementById('formula');
+
+ // عرض الصيغة بالأرقام السفلية
+ formula.innerHTML=f.replace(/(\d+)/g,'<sub>$1</sub>');
+
+ // قراءة العناصر وأعداد الذرات تلقائيًا
+ const parts=[...f.matchAll(/([A-Z][a-z]?)(\d*)/g)];
+ const atoms=[];
+ parts.forEach(p=>{
+  const count=Number(p[2]||1);
+  for(let i=0;i<count;i++) atoms.push(p[1]);
  });
+
+ const colors={
+  C:'#555d68',O:'#d83e52',N:'#286de0',
+  H:'#dce9f5',S:'#e5b832',P:'#e58c35',
+  Cl:'#37ae75',F:'#8acb50',Si:'#a1a9b7',
+  B:'#e66d9c',I:'#9c68d8',Br:'#a65a38',
+  Xe:'#46b9bd'
+ };
+
+ el.innerHTML='';
+ el.style.transform='rotateY('+rotation+'deg)';
+
+ const cx=95,cy=90,r=65,size=48;
+ const positions=[];
+
+ atoms.forEach((symbol,i)=>{
+  let x,y;
+  if(i===0){x=cx-size/2;y=cy-size/2;}
+  else{
+   const angle=(2*Math.PI*(i-1)/Math.max(1,atoms.length-1))-Math.PI/2;
+   x=cx+r*Math.cos(angle)-size/2;
+   y=cy+r*Math.sin(angle)-size/2;
+  }
+  positions.push({x:x+size/2,y:y+size/2});
+ });
+
+ // رسم روابط توضيحية بين الذرات
+ for(let i=1;i<positions.length;i++){
+  const a=positions[0],b=positions[i];
+  const dx=b.x-a.x,dy=b.y-a.y;
+  const bond=document.createElement('div');
+  bond.className='bond';
+  bond.style.left=a.x+'px';
+  bond.style.top=a.y+'px';
+  bond.style.width=Math.sqrt(dx*dx+dy*dy)+'px';
+  bond.style.transform='rotate('+Math.atan2(dy,dx)+'rad)';
+  el.appendChild(bond);
+ }
+
+ // رسم الذرات
+ atoms.forEach((symbol,i)=>{
+  const atom=document.createElement('div');
+  atom.className='atom';
+  atom.textContent=symbol;
+  atom.style.left=positions[i].x-size/2+'px';
+  atom.style.top=positions[i].y-size/2+'px';
+  const color=colors[symbol]||'#6485a5';
+  atom.style.background='radial-gradient(circle at 30% 25%, #ffffff, '+color+' 35%, #182b43 100%)';
+  atom.style.zIndex=i===0?'2':'1';
+  el.appendChild(atom);
+ });
+
+ document.getElementById('nameResult').textContent=
+ 'اضغط على الزر لاكتشاف الاسم الكيميائي.';
 }
+
+
 function revealName(){
  let f=document.getElementById('moleculeSelect').value;
  let m=molecules[f];
